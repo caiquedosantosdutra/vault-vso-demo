@@ -1,0 +1,23 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultConnection
+metadata:
+  name: vault
+  namespace: vso-app
+spec: 
+  address: <VAULT_HOST>
+  skipTLSVerify: true
+--- 
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata: 
+  name: vaultauth 
+  namespace: vso-app
+spec:
+  vaultConnectionRef: vault
+  method: kubernetes
+  mount: kubernetes
+  kubernetes:
+    role: vso-app
+    serviceAccount: vso-app
+    audiences:
+    - vault 
