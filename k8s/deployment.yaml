@@ -29,6 +29,6 @@ spec:
           mountPath: /etc/app-secrets
           readOnly: true
       volumes:
-        - name: app-secrets
-          secret:
-            secretName: vso-app-secret
+      - name: app-secrets
+        secret:
+          secretName: vso-app-secret
