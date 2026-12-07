@@ -31,4 +31,4 @@ spec:
       volumes:
         - name: app-secrets
           secret:
-            secretName: demo-app-secret
+            secretName: vso-app-secret
