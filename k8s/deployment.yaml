@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: vso-app
+  namespace: default
+  labels:
+    app: vso-app
+spec:
+  selector:
+    matchLabels:
+      app: vso-app
+  template:
+    metadata:
+      labels:
+        app: vso-app
+    spec:
+      serviceAccountName: default
+      automountServiceAccountToken: false
+      containers:
+      - name: app
+        image: public.ecr.aws/x3c4b6j5/vault/vso-demo:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SECRETS_DIR
+          value: /etc/app-secrets
+        volumeMounts:
+        - name: app-secrets
+          mountPath: /etc/app-secrets
+          readOnly: true
+      volumes:
+        - name: app-secrets
+          secret:
+            secretName: demo-app-secret
