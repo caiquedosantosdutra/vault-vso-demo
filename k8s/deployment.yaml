@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata: 
   name: vso-app
-  namespace: default
+  namespace: vso-app
   labels:
     app: vso-app
 spec:
@@ -14,7 +14,7 @@ spec:
       labels:
         app: vso-app
     spec:
-      serviceAccountName: default
+      serviceAccountName: vso-app
       automountServiceAccountToken: false
       containers:
       - name: app
